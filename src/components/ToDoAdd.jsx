@@ -5,6 +5,7 @@ const ToDoAdd = ({ handleOnChange, handleOnAdd, newTodo }) => {
       <div className="input-todo">
         <input
           type="text"
+          maxLength={30}
           value={newTodo.task}
           placeholder="Enter Todo here"
           className={`${styleItem["task-input"]} ${styleItem["todo-input"]}`}

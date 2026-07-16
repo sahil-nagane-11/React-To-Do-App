@@ -4,6 +4,7 @@
 }
 
 .todo-container {
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -17,4 +18,15 @@
   justify-content: start;
   align-items: start;
   gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .main-section {
+    display: flex;
+    /* grid-template-rows: 1fr; */
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 30px;
+  }
 }
