@@ -9,15 +9,15 @@ function App() {
   const todoItems = [
     {
       task: "BuyMilk",
-      date: "07/07/2026",
+      date: "2026-07-07",
     },
     {
       task: "Go to College",
-      date: "07/07/2026",
+      date: "2026-07-07",
     },
     {
       task: "Learn React",
-      date: "08/07/2026",
+      date: "2026-07-08",
     },
   ];
 

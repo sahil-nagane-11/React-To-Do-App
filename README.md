@@ -21,7 +21,7 @@ A simple and responsive To-Do application built with React and Vite. Users can a
 
 ## 📸 Screenshot
 
-![Todo App](images/todo-app.png)
+![Todo App](./screenshot/todo-app.png)
 
 ## 📦 Installation
 
@@ -63,4 +63,4 @@ src/
 
 ## 🌐 Live Demo
 
-https://your-netlify-link.netlify.app
+https://sai-react-todo-app.netlify.app
