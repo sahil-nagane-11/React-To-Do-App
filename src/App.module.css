@@ -1,0 +1,20 @@
+* {
+  margin: 0px;
+  padding: 0px;
+}
+
+.todo-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-section {
+  display: grid;
+  grid-template-columns: auto;
+  justify-content: start;
+  align-items: start;
+  gap: 20px;
+}
