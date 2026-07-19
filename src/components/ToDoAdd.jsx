@@ -1,5 +1,9 @@
 import styleItem from "./todoItem.module.css";
-const ToDoAdd = ({ handleOnChange, handleOnAdd, newTodo }) => {
+import TodoContext from "../store/todoContext";
+import { useContext } from "react";
+
+const ToDoAdd = () => {
+  const { addNewItem, handleOnChange, newTodo } = useContext(TodoContext);
   return (
     <div className={styleItem["todo-list"]}>
       <div className="input-todo">
@@ -25,7 +29,7 @@ const ToDoAdd = ({ handleOnChange, handleOnAdd, newTodo }) => {
           type="button"
           className={`${styleItem["todo-btn"]} ${styleItem["add-btn"]} `}
           onClick={() => {
-            handleOnAdd();
+            addNewItem();
           }}
         >
           Add

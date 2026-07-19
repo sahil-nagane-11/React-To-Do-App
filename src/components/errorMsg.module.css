@@ -3,7 +3,7 @@
   justify-content: space-between;
 }
 .error-msg {
-  color: rgb(13, 185, 13);
+  color: #28a745;
   font-size: 1.5rem;
 }
 .clear-btn {

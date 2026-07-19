@@ -4,23 +4,26 @@ import ToDoAdd from "./components/ToDoAdd";
 import ToDoItem from "./components/ToDoItem";
 import { useState } from "react";
 import ErrorMessage from "./components/ErrorMsg";
-
+import TodoContext from "./store/todoContext";
+const todoItems = [
+  {
+    task: "Learn React Hooks",
+    date: "2026-07-17",
+  },
+  {
+    task: "Push code to GitHub",
+    date: "2026-07-16",
+  },
+  {
+    task: "Build Calculator App",
+    date: "2026-07-18",
+  },
+  {
+    task: "Build Todo App V2",
+    date: "2026-07-20",
+  },
+];
 function App() {
-  const todoItems = [
-    {
-      task: "BuyMilk",
-      date: "2026-07-07",
-    },
-    {
-      task: "Go to College",
-      date: "2026-07-07",
-    },
-    {
-      task: "Learn React",
-      date: "2026-07-08",
-    },
-  ];
-
   //useState
   let [todos, setTodos] = useState(todoItems);
   let [newTodo, setnewTodo] = useState({ task: "", date: "" });
@@ -33,14 +36,14 @@ function App() {
       setnewTodo({ ...newTodo, task: todoValue.trim() });
       return;
     }
-    if (event.target.type == "date") {
+    if (event.target.type === "date") {
       setnewTodo({ ...newTodo, date: todoValue.trim() });
       return;
     }
   };
 
   //Set Input
-  const handleOnAdd = () => {
+  const addNewItem = () => {
     if (newTodo.task !== "" && newTodo.date !== "") {
       setTodos([...todos, newTodo]);
       setnewTodo({ task: "", date: "" });
@@ -49,7 +52,7 @@ function App() {
   };
 
   //Delete Todo Task
-  const handleDelete = (index) => {
+  const deleteItem = (index) => {
     let updatedArr = todos.filter((items, currentIndex) => {
       return currentIndex !== index ? true : false;
     });
@@ -63,31 +66,37 @@ function App() {
 
   return (
     <>
-      <div className={styles["todo-container"]}>
-        {/* Heading  */}
-        <ToDoHead></ToDoHead>
-        <div className={styles["main-section"]}>
-          {/* Input Section  */}
-          <ToDoAdd
-            handleOnChange={handleOnChange}
-            handleOnAdd={handleOnAdd}
-            newTodo={newTodo}
-          />
-          {/* Display Error  */}
-          <ErrorMessage todos={todos} clearAll={clearAll} />
+      <TodoContext.Provider
+        value={{
+          todos,
+          addNewItem,
+          deleteItem,
+          handleOnChange,
+          clearAll,
+          newTodo,
+        }}
+      >
+        <div className={styles["todo-container"]}>
+          {/* Heading  */}
+          <ToDoHead></ToDoHead>
+          <div className={styles["main-section"]}>
+            {/* Input Section  */}
+            <ToDoAdd />
+            {/* Display Error  */}
+            <ErrorMessage />
 
-          {/* Display Todo? */}
-          {todos.map((items, index) => (
-            <ToDoItem
-              key={index}
-              todoTask={items.task}
-              todoDate={items.date}
-              index={index}
-              handleDelete={handleDelete}
-            />
-          ))}
+            {/* Display Todo? */}
+            {todos.map((items, index) => (
+              <ToDoItem
+                key={index}
+                todoTask={items.task}
+                todoDate={items.date}
+                index={index}
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      </TodoContext.Provider>
     </>
   );
 }

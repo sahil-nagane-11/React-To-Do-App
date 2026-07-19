@@ -1,15 +1,18 @@
 import styleItem from "./todoItem.module.css";
+import TodoContext from "../store/todoContext";
+import { useContext } from "react";
 
-let ToDoItem = ({ todoTask, todoDate, handleDelete, index }) => {
+let ToDoItem = ({ todoTask, todoDate, index }) => {
+  const { deleteItem } = useContext(TodoContext);
   return (
     <div className={styleItem["todo-list"]}>
-      <p className="user-task">{todoTask}</p>
-      <p>{todoDate}</p>
+      <p className={styleItem["user-task"]}>{todoTask}</p>
+      <p className={styleItem["user-date"]}>{todoDate}</p>
       <button
         type="button"
         className={`${styleItem["todo-btn"]} ${styleItem["delete-btn"]} `}
         onClick={() => {
-          handleDelete(index);
+          deleteItem(index);
         }}
       >
         Delete

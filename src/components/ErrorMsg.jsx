@@ -1,5 +1,8 @@
+import { useContext } from "react";
 import styles from "./errorMsg.module.css";
-const ErrorMessage = ({ todos, clearAll }) => {
+import TodoContext from "../store/todoContext";
+const ErrorMessage = () => {
+  const { todos, clearAll } = useContext(TodoContext);
   return (
     <div className={styles["error-section"]}>
       <p className={styles["error-msg"]}>

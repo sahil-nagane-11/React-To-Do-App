@@ -36,6 +36,13 @@
 .todo-input:focus {
   outline-color: purple;
 }
+.user-task {
+  color: #333;
+}
+.user-date {
+  color: #555;
+}
+
 .add-btn {
   background-color: rgb(55, 195, 55);
 }

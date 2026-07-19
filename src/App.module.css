@@ -2,6 +2,10 @@
   margin: 0px;
   padding: 0px;
 }
+body {
+  background-color: rgb(243, 227, 209);
+  color: #333;
+}
 
 .todo-container {
   margin-top: 20px;
