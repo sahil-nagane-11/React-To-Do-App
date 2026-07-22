@@ -1,5 +1,5 @@
 import styleItem from "./todoItem.module.css";
-import TodoContext from "../store/todoContext";
+import TodoContext from "../store/TodoContext";
 import { useContext } from "react";
 
 let ToDoItem = ({ todoTask, todoDate, index }) => {

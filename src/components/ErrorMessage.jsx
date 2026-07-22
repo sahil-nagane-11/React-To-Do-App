@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import styles from "./errorMsg.module.css";
-import TodoContext from "../store/todoContext";
+import TodoContext from "../store/TodoContext";
 const ErrorMessage = () => {
   const { todos, clearAll } = useContext(TodoContext);
   return (

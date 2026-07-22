@@ -1,6 +1,6 @@
 # 📝 React To-Do App
 
-A simple and responsive **To-Do application** built with **React**, **Vite**, and the **Context API**. Users can add tasks with a due date, delete individual tasks, and clear all tasks while managing shared state without prop drilling.
+A modern and responsive **To-Do application** built with **React**, **Vite**, **Context API**, and **useReducer**. The application allows users to add tasks with a due date, delete individual tasks, and clear all tasks while managing global state efficiently without prop drilling.
 
 ---
 
@@ -9,8 +9,10 @@ A simple and responsive **To-Do application** built with **React**, **Vite**, an
 - ✅ Add new tasks with a due date
 - 🗑️ Delete individual tasks
 - 🧹 Clear all tasks
-- 📋 Display total number of tasks
-- ⚡ Manage shared state using React Context API
+- 📋 Display the total number of tasks
+- ⚡ State management using **useReducer**
+- 🌍 Global state sharing using **Context API**
+- 🚫 Eliminates prop drilling
 - 📱 Responsive and clean user interface
 
 ---
@@ -21,6 +23,8 @@ A simple and responsive **To-Do application** built with **React**, **Vite**, an
 - JavaScript (ES6+)
 - Vite
 - Context API
+- useReducer
+- useState
 - CSS Modules
 
 ---
@@ -39,7 +43,7 @@ Clone the repository
 git clone https://github.com/sahil-nagane-11/React-To-Do-App.git
 ```
 
-Navigate to the project folder
+Navigate to the project directory
 
 ```bash
 cd React-To-Do-App
@@ -51,7 +55,7 @@ Install dependencies
 npm install
 ```
 
-Start the development server
+Run the development server
 
 ```bash
 npm run dev
@@ -64,13 +68,16 @@ npm run dev
 ```text
 src/
 │── components/
-│   ├── ToDoHead.jsx
-│   ├── ToDoAdd.jsx
-│   ├── ToDoItem.jsx
-│   └── ErrorMsg.jsx
+│   ├── TodoHead.jsx
+│   ├── TodoAdd.jsx
+│   ├── TodoItem.jsx
+│   ├── TodoItemMap.jsx
+│   ├── ErrorMessage.jsx
+│   ├── todoItem.module.css
+│   └── errorMsg.module.css
 │
 │── store/
-│   └── todoContext.jsx
+│   └── TodoContext.jsx
 │
 ├── App.jsx
 ├── App.module.css
@@ -79,25 +86,53 @@ src/
 
 ---
 
+## ⚙️ State Management
+
+This project demonstrates three core React state management concepts:
+
+- **useState** → Handles form input values.
+- **useReducer** → Manages all todo operations (Add, Delete, Clear All).
+- **Context API** → Shares state and actions across components without prop drilling.
+
+---
+
 ## 📚 What I Learned
 
 - React Functional Components
+- JSX
 - Props
+- Component Composition
 - useState Hook
+- useReducer Hook
 - Context API
 - createContext()
 - useContext()
+- Controlled Components
+- State Management
 - Event Handling
 - Conditional Rendering
-- List Rendering using map()
-- Array methods (filter & spread operator)
+- List Rendering using `map()`
+- Array methods (`map()`, `filter()`, Spread Operator)
 - CSS Modules
 - Responsive Design
+- Project Structure and Component Separation
+
+---
+
+## 🚀 Future Improvements
+
+- ✏️ Edit existing tasks
+- ✅ Mark tasks as completed
+- 💾 Save todos using Local Storage
+- 🔍 Search tasks
+- 📅 Sort tasks by due date
+- 🌙 Dark Mode
 
 ---
 
 ## 🌐 Live Demo
 
+**Netlify:**  
 https://sai-react-todo-app.netlify.app
 
 ---
